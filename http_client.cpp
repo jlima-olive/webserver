@@ -15,7 +15,7 @@ int	main(void)
 	int	server_socketfd;
 	int	port = 9002;
 
-	// specify an adress for the socket
+	// specify an adress/fd for the socket
 	server_socketfd = socket(AF_INET, SOCK_STREAM, 0);
 
 	if (server_socketfd == -1)
@@ -27,28 +27,26 @@ int	main(void)
 	server_address.sin_port = htons(port);
 	server_address.sin_addr.s_addr = INADDR_ANY;
 
-	// create a connection????
+	// bind the socked fd with the available pc ip
+	// information sent to ip goes to socked fd
 	int bind_status = bind(server_socketfd, (struct sockaddr *)&server_address, sizeof(server_address));
 
-	// check if the connection is successfull
+	// check if the binding was successfull
 	if (bind_status == -1)
 		return (printf("there was an error with bind\n"));
-	else
-		printf("bind is ok\n\n");
 
+	// listen to a connection attempt
 	if (listen(server_socketfd, 5) == -1)
 		return (printf("there was an error with listen\n"));
-	else
-		printf("bind is ok\n\n");
 
-	// accept connection with client
 	while (1)
 	{
+		// accept connections with client
 		int	client_socket = accept(server_socketfd, NULL, NULL);
+		// send information to client
 		send(client_socket, message, 256, 0);
 	}
 	
-
 	// send data to client
 
 	close(server_socketfd);

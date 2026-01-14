@@ -31,8 +31,6 @@ int	main()
 	// check if the connection is successfull
 	if (conneciton_status == -1)
 		return (printf("there was an error with connect\n"));
-	else
-		printf("everything is okkk\n");
 	
 	char	buff[256];
 	
